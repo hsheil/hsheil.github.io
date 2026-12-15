@@ -15,9 +15,9 @@ On October 1st I had an open surgery hamstring tenotomy. Eleven weeks later I'm 
 
 For the unfamiliar - MCP is the protocol that lets LLM agents call tools. In practice it means I sit in my editor, ask questions in plain English, and the agent pulls my activities, heart rate data, training load and recovery status, then builds next week's intervals and pushes them to my PACE 4. As I do or don't make progress - my agent can see that in the data and tune the plan to match.
 
-# The setup URL mismatch
+# The setup URL mismatch adding the MCP
 
-One gotcha before anything works. COROS hands you an endpoint URL when you connect the MCP server - and there is more than one. My account authorises against the EU endpoint, `https://mcpeu.coros.com/mcp`, but if your config points at a different COROS hostname then your clanker harness (mine is pi) will refuse to register the server at all. Just use the actual redirected endpoint and not the app-specified endpoint.
+My agent harness - [pi](https://pi.dev/) - refuses to add an MCP server where the initial URL differs to the actual URL visited. The COROS app says to use `https://mcp.coros.com/mcp` but for UK / EU users this will actually redirect / forward to `https://mcpeu.coros.com/mcp`. Just use the redirected URL and not the app-specified endpoint.
 
 # What the Coros MCP can / can't do
 
