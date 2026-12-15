@@ -38,6 +38,8 @@ So Tuesday's session looks like this, built and scheduled through a couple of to
 
 Building that manually in the COROS app itself would be a ball-ache. The workout builder is a phone-sized form with a nested section editor; getting ten intervals with per-rep pace windows in is 20+ taps. MCP hides all that. And editing later is the same zero friction so creating and maintaining training plans becomes cheap.
 
+[![Structured run session detail in the COROS app](/images/Screenshot_20261215_132348_COROS.jpg)](/images/Screenshot_20261215_132348_COROS.jpg)
+
 # What it can't do
 
 - **No creating strength sessions.** It can only create running, cycling and trail-running workouts. Workaround: build a strength session once in the app, save it to the workout library, and the MCP can then schedule that library workout onto any date. My Thursday sessions work this way - the agent copies the library template onto the calendar each week.
