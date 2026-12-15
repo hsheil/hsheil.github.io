@@ -17,15 +17,15 @@ For the unfamiliar - MCP is the protocol that lets LLM agents call tools. In pra
 
 # The setup URL mismatch
 
-One gotcha before anything works. COROS hands you an endpoint URL when you connect the MCP server - and there is more than one. My account authorises against the EU endpoint, `https://mcpeu.coros.com/mcp`, but if your config points at a different COROS hostname the client refuses to register the server at all: URL mismatch, no tools, no error that tells you why. If your MCP client complains about mismatching URLs, check which region your COROS account actually serves before you blame the server.
+One gotcha before anything works. COROS hands you an endpoint URL when you connect the MCP server - and there is more than one. My account authorises against the EU endpoint, `https://mcpeu.coros.com/mcp`, but if your config points at a different COROS hostname then your clanker harness (mine is pi) will refuse to register the server at all. Just use the actual redirected endpoint and not the app-specified endpoint.
 
-# What it can do
+# What the Coros MCP can / can't do
 
-**Reading is the strong half.** Activity history with per-lap detail - pace, HR, cadence, stride length, ground contact time, left/right power balance. Daily health: resting HR, HRV, stress, sleep, recovery percentage, training load ratio. Sport records by date range. I pulled everything back to May and rebuilt my pre-injury baseline in a few minutes: normal week ~200km of riding plus a 5k parkrun, tour weeks 700-900km.
+**Reading** Activity history with all the usual per-lap stuff - pace, HR, cadence, stride length, ground contact time, left/right power balance. Daily health: resting HR, HRV, stress, sleep, recovery percentage, training load ratio. Sport records by date range. I pulled everything back to May and rebuilt my pre-injury baseline in a few minutes: normal week ~200km of riding plus a 5k parkrun, tour weeks 700-900km.
 
-The lap data is where it gets useful. My first post-surgery "run" was recorded as a 27-minute session averaging 6:58/km. The agent split it into laps and found the running bursts inside it were at half-marathon pace - 4:20/km, with max HR 161 and cadence spiking to 182. Two days later my distal hamstring (the knee end) flared up. Walking for seven weeks had never bothered it; uncontrolled surges did. The km averages never showed the spikes. Per-lap data did.
+The lap data is where it gets useful. My first post-surgery "run" was recorded as a 27-minute session averaging 6:58/km. The agent split it into laps and found the running bursts inside it were at half-marathon pace - 4:20/km, with max HR 161 and cadence spiking to 182. Two days later my distal hamstring (the knee end) flared up. Walking for seven weeks had never bothered it; uncontrolled surges did.
 
-**Writing is the surprise.** Structured workouts with per-section targets - pace windows, HR ranges, power zones, distance or time blocks, interval groups with repeats. The watch then enforces them: it vibrates when I drift outside the pace window.
+**Writing** Structured workouts with per-section targets - pace windows, HR ranges, power zones, distance or time blocks, interval groups with repeats. The watch then enforces them: it vibrates when I drift outside the pace window.
 
 So Tuesday's session looks like this, built and scheduled through a couple of tool calls:
 
@@ -36,7 +36,7 @@ So Tuesday's session looks like this, built and scheduled through a couple of to
 
 [![Scheduled session in the COROS app](/images/Screenshot_20261214_222632_COROS.jpg)](/images/Screenshot_20261214_222632_COROS.jpg)
 
-Building that in the COROS app itself is a ball-ache. The workout builder is a phone-sized form with a nested section editor; getting ten intervals with per-rep pace windows in is 20+ taps. MCP hides all that. And editing later is the same zero friction.
+Building that manually in the COROS app itself would be a ball-ache. The workout builder is a phone-sized form with a nested section editor; getting ten intervals with per-rep pace windows in is 20+ taps. MCP hides all that. And editing later is the same zero friction so creating and maintaining training plans becomes cheap.
 
 # What it can't do
 
@@ -46,16 +46,10 @@ Building that in the COROS app itself is a ball-ache. The workout builder is a p
 - **Training load history is short** - about 30 days of daily load values, not the long history the app shows.
 - Activity FIT file downloads have a daily limit, and the activity list tool itself is a bit hidden - I get sessions through the sport records query by date range.
 
-# A small gotcha worth knowing
+# The price of admission - zero
 
-The app shows me a VO2max of 44. The MCP's fitness assessment tool reports 49. Both are correct: the app displays the VO2max from your dominant sport (mine's cycling, since I currently ride far more than I run), while the MCP tool returns the running assessment. If the two disagree, that's usually why.
-
-# The price of admission
-
-This is free to all COROS users - you just connect your existing COROS account. Compare and contrast with Strava, whose MCP server exists but sits behind the subscriber paywall. If you're already in the COROS ecosystem there's genuinely no reason not to wire it up.
+As of Dec 2026 the MCP is free to all COROS users - you just connect your existing COROS account. Compare and contrast with Strava, whose MCP server exists but sits behind the subscriber paywall. If you're already in the COROS ecosystem there's genuinely no reason not to wire it up.
 
 # The verdict
 
-An agent with read access to your training data and write access to your watch is a good division of labour. I know my plan; the agent handles the tedious UI, the data pulls, and the per-rep forensics. The interesting part is the feedback loop: every session now has a known dose (structured reps with pace windows) and a measurable reaction (next-day resting HR, recovery status, and pain scores I report). That dose-response table is what turns rehab from vibes into engineering.
-
-Next stop: 3x8km a week with strength and cycling on top. The hamstring gets a vote.
+An agent with read access to your training data and write access to your watch is a good division of labour. I know my plan; the agent handles the tedious UI, the data pulls, and the per-rep forensics. The interesting part is the feedback loop.
